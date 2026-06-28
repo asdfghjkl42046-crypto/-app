@@ -48,7 +48,7 @@ function App() {
       return;
     }
 
-    const match = val.match(/^([A-N])([1-9]|1[0-9]|20)$/);
+    const match = val.match(/^([A-N])(20|1[0-9]|[1-9])$/);
     if (!match) {
       setErrorMsg('請輸入 A1 ~ N20 之間的座標 (例如 D5)');
       return;
@@ -75,14 +75,14 @@ function App() {
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const rawVal = e.target.value;
     const val = rawVal.trim().toUpperCase();
-    const prefixMatch = val.match(/^([A-N])([1-9]|1[0-9]|20)/);
+    const prefixMatch = val.match(/^([A-N])(20|1[0-9]|[1-9])/);
     
     setInputCoords(prefixMatch ? prefixMatch[0] : rawVal);
   };
 
   // 解析行列索引
   const getActiveIndices = () => {
-    const match = inputCoords.trim().toUpperCase().match(/^([A-N])([1-9]|1[0-9]|20)$/);
+    const match = inputCoords.trim().toUpperCase().match(/^([A-N])(20|1[0-9]|[1-9])$/);
     if (!match) return null;
     return {
       col: COL_LABELS.indexOf(match[1]),
