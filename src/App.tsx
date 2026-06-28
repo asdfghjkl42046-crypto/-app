@@ -1,3 +1,4 @@
+// 是以成功與 Antigravity AI 助手結合！
 import { useState, useEffect, useRef } from 'react';
 import { querySymbol } from './utils/symbolData';
 import { Compass, HelpCircle, Map, Eye, EyeOff } from 'lucide-react';
